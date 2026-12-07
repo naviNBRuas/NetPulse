@@ -546,6 +546,10 @@ async function runTransportBenchmark(protocol, iterations = 5, payloadSize = 128
   return { summary, record, samples };
 }
 
+app.get('/health', async (_req, res) => {
+  return sendJson(res, 200, { ok: true });
+});
+
 app.get('/api/health', async (_req, res) => {
   const state = await getState();
   return sendJson(res, 200, {
